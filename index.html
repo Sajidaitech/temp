@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta name="description" content="Sajid Mehmood — IT Systems Engineer | CCNA Certified | Enterprise Infrastructure Specialist | Doha, Qatar">
+  <meta name="theme-color" content="#080808">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Sajid Mehmood // IT Support Engineer</title>
+  <link rel="icon" href="logo.png" type="image/png">
+
+  <!-- Fonts: Oxanium (display) · JetBrains Mono (technical) · Mulish (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;700&family=Mulish:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     CUSTOM CURSOR
+═══════════════════════════════════════════════════════════ -->
+<div class="cursor-core" id="cursorCore" aria-hidden="true"></div>
+<div class="cursor-orbit" id="cursorOrbit" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GRAIN OVERLAY
+═══════════════════════════════════════════════════════════ -->
+<div class="grain-overlay" aria-hidden="true"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     GATE OVERLAY — TERMINAL AUTH
+═══════════════════════════════════════════════════════════ -->
+<div id="gateOverlay" role="dialog" aria-modal="true" aria-label="Portfolio Access Terminal">
+
+  <!-- Scanline effect -->
+  <div class="gate-scanlines" aria-hidden="true"></div>
+  <div class="gate-grid-bg" aria-hidden="true"></div>
+
+  <!-- Corner brackets -->
+  <div class="gate-bracket gate-bracket-tl" aria-hidden="true"></div>
+  <div class="gate-bracket gate-bracket-tr" aria-hidden="true"></div>
+  <div class="gate-bracket gate-bracket-bl" aria-hidden="true"></div>
+  <div class="gate-bracket gate-bracket-br" aria-hidden="true"></div>
+
+  <div class="gate-container">
+
+    <!-- Left: Terminal Form -->
+    <div class="gate-left">
+      <div class="gate-terminal">
+
+        <!-- Terminal titlebar -->
+        <div class="gate-terminal-bar">
+          <div class="gtb-dots">
+            <span class="gtb-dot gtb-dot-red"></span>
+            <span class="gtb-dot gtb-dot-amber"></span>
+            <span class="gtb-dot gtb-dot-green"></span>
+          </div>
+          <span class="gtb-title">SAJIDMK_PORTFOLIO // SECURE_AUTH.exe</span>
+          <span class="gtb-badge">v3.0.1</span>
+        </div>
+
+        <!-- Terminal body -->
+        <div class="gate-terminal-body">
+          <div class="gate-boot-lines" id="gateBootLines">
+            <p class="gbl-line"><span class="gbl-prompt">SYS</span><span class="gbl-text">&gt; Initializing secure access layer...</span></p>
+            <p class="gbl-line"><span class="gbl-prompt">SYS</span><span class="gbl-text">&gt; Portfolio runtime loaded</span> <span class="gbl-ok">[ OK ]</span></p>
+            <p class="gbl-line"><span class="gbl-prompt">SYS</span><span class="gbl-text">&gt; Awaiting visitor identification</span> <span class="gbl-wait">[ PENDING ]</span></p>
+          </div>
+
+          <!-- Logo area -->
+          <div class="gate-logo-block">
+            <img src="logo.png" alt="SM" class="gate-logo-img">
+            <div class="gate-identity">
+              <span class="gate-name">SAJID MEHMOOD</span>
+              <span class="gate-role">IT_SUPPORT_ENGINEER // CCNA_CERTIFIED</span>
+              <span class="gate-loc"><i class="fas fa-location-dot"></i> DOHA, QATAR</span>
+            </div>
+          </div>
+
+          <!-- Input -->
+          <div class="gate-input-block">
+            <label class="gate-label" for="gVisitorName">
+              <span class="gate-label-prompt">&gt;_</span> VISITOR IDENTIFICATION
+            </label>
+            <div class="gate-input-wrap">
+              <input
+                type="text"
+                id="gVisitorName"
+                class="gate-input"
+                placeholder="Enter your name to authenticate..."
+                autocomplete="off"
+                maxlength="40"
+              >
+              <div class="gate-input-cursor" aria-hidden="true"></div>
+            </div>
+            <p class="gate-error" id="gErrorMsg" role="alert">
+              <i class="fas fa-triangle-exclamation"></i> AUTHENTICATION_ERROR: Name required to proceed
+            </p>
+          </div>
+
+          <!-- Submit -->
+          <button class="gate-submit-btn" id="gSubmitBtn" onclick="gateSubmit()">
+            <span class="gsb-icon"><i class="fas fa-terminal"></i></span>
+            <span class="gsb-label">EXECUTE_ACCESS</span>
+            <span class="gsb-arrow"><i class="fas fa-chevron-right"></i><i class="fas fa-chevron-right"></i></span>
+            <div class="gsb-spinner" id="gSpinner" aria-hidden="true"></div>
+          </button>
+
+          <!-- Status strip -->
+          <div class="gate-status-strip">
+            <span class="gss-dot"></span>
+            <span class="gss-text">SYSTEM_STATUS: OPERATIONAL &nbsp;|&nbsp; CCNA_200-301 &nbsp;|&nbsp; UPTIME: 99.9%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Skyline Display -->
+    <div class="gate-right">
+      <div class="gate-display">
+        <div class="gate-display-frame">
+          <div class="gate-display-inner">
+            <img src="login_page.png" alt="Doha, Qatar Skyline" class="gate-skyline-img" onerror="this.style.display='none';this.parentElement.classList.add('no-img')">
+            <div class="gate-display-overlay" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     BOOT SEQUENCE OVERLAY (shows after gate, before main site)
+═══════════════════════════════════════════════════════════ -->
+<div id="bootSequence" aria-hidden="true" style="display:none;">
+  <canvas id="bootCanvas"></canvas>
+  <div class="boot-terminal">
+    <div class="boot-terminal-bar">
+      <div class="boot-tbar-dots">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="btb-title">PORTFOLIO_BOOT_SEQUENCE.sh</span>
+      <span class="boot-tbar-badge">RUNNING</span>
+    </div>
+    <div class="boot-terminal-body" id="bootLines"></div>
+    <div class="boot-progress-wrap">
+      <div class="boot-progress-bar" id="bootProgressBar"></div>
+      <span class="boot-progress-pct" id="bootProgressPct">0%</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     MAIN SITE
+═══════════════════════════════════════════════════════════ -->
+<div id="mainSite" style="display:none; opacity:0;">
+
+  <!-- ── SCROLL PROGRESS ─────────────────────────────── -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ── DEV MODE TOGGLE ────────────────────────────── -->
+  <button class="dev-mode-toggle" id="devModeToggle" title="Toggle Dev/Minimal Mode" aria-label="Toggle Dev Mode">
+    <span class="dmt-icon"><i class="fas fa-terminal"></i></span>
+    <span class="dmt-label">DEV</span>
+    <span class="dmt-divider"></span>
+    <span class="dmt-mode-label" id="dmtModeLabel">MINIMAL</span>
+  </button>
+
+  <!-- ── AMBIENT ORBS ───────────────────────────────── -->
+  <div class="ambient-orb orb-ember" aria-hidden="true"></div>
+  <div class="ambient-orb orb-cobalt" aria-hidden="true"></div>
+  <div class="ambient-orb orb-mid" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════════════
+       NAVIGATION — TOPOLOGY STYLE
+  ══════════════════════════════════════════════════ -->
+  <nav id="topNav" class="top-nav" role="navigation" aria-label="Main Navigation">
+
+    <!-- Background topology SVG (lines between nodes) -->
+    <svg class="nav-topology-svg" id="navTopologySVG" aria-hidden="true">
+      <!-- Lines rendered by JS -->
+    </svg>
+
+    <div class="nav-inner">
+
+      <!-- Logo node -->
+      <a href="#hero" class="nav-logo nav-anchor" aria-label="Home">
+        <img src="logo.png" alt="SM" class="nav-logo-img">
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">SAJID.MK</span>
+          <span class="nav-logo-sub">IT_ENGINEER</span>
+        </div>
+        <div class="nav-node nav-node-logo" aria-hidden="true"></div>
+      </a>
+
+      <!-- Topology nav links (desktop) -->
+      <div class="nav-links-wrap" id="navLinksWrap">
+        <div class="nav-topology-line" aria-hidden="true"></div>
+        <a href="#about"   class="nav-link nav-anchor" data-node="about">
+          <span class="nav-node-dot" aria-hidden="true"></span>
+          <span class="nav-link-label">Profile</span>
+        </a>
+        <a href="#experience" class="nav-link nav-anchor" data-node="exp">
+          <span class="nav-node-dot" aria-hidden="true"></span>
+          <span class="nav-link-label">Experience</span>
+        </a>
+        <a href="#projects" class="nav-link nav-anchor" data-node="proj">
+          <span class="nav-node-dot" aria-hidden="true"></span>
+          <span class="nav-link-label">Projects</span>
+        </a>
+        <a href="#arsenal"  class="nav-link nav-anchor" data-node="arsenal">
+          <span class="nav-node-dot" aria-hidden="true"></span>
+          <span class="nav-link-label">Arsenal</span>
+        </a>
+        <a href="#contact"  class="nav-link nav-anchor" data-node="contact">
+          <span class="nav-node-dot" aria-hidden="true"></span>
+          <span class="nav-link-label">Engage</span>
+        </a>
+      </div>
+
+      <!-- Right controls -->
+      <div class="nav-controls">
+        <a href="https://www.linkedin.com/in/sajid-mk-1b3954333" target="_blank" rel="noopener" class="nav-cta-btn" aria-label="LinkedIn">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://wa.me/97466969598" target="_blank" rel="noopener" class="nav-cta-btn nav-cta-primary" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+          <span>Connect</span>
+        </a>
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="ham-bar ham-bar--top" aria-hidden="true"></span>
+          <span class="ham-bar ham-bar--mid" aria-hidden="true"></span>
+          <span class="ham-bar ham-bar--bot" aria-hidden="true"></span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mob-overlay" id="mobOverlay"></div>
+    <div class="mob-panel" id="mobPanel">
+      <div class="mob-header">
+        <img src="logo.png" alt="SM" class="mob-logo">
+        <button class="mob-close" id="mobClose" aria-label="Close navigation"><i class="fas fa-xmark"></i></button>
+      </div>
+      <nav class="mob-links">
+        <a href="#about"        class="mob-link nav-anchor"><span class="ml-num">01</span>Profile</a>
+        <a href="#experience"   class="mob-link nav-anchor"><span class="ml-num">02</span>Experience</a>
+        <a href="#projects"     class="mob-link nav-anchor"><span class="ml-num">03</span>Projects</a>
+        <a href="#arsenal"      class="mob-link nav-anchor"><span class="ml-num">04</span>Arsenal</a>
+        <a href="#education"    class="mob-link nav-anchor"><span class="ml-num">05</span>Education</a>
+        <a href="#certifications" class="mob-link nav-anchor"><span class="ml-num">06</span>Certifications</a>
+        <a href="#contact"      class="mob-link nav-anchor"><span class="ml-num">07</span>Engage</a>
+      </nav>
+      <div class="mob-footer">
+        <span class="mob-status-dot"></span>
+        <span class="mob-status-text">Available · CCNA · Doha, Qatar</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="mainContent">
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 01 — HERO / COMMAND CENTER
+    ══════════════════════════════════════════════════ -->
+    <section id="hero" class="section hero-section">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+
+      <!-- Glitch lines -->
+      <div class="glitch-lines" aria-hidden="true">
+        <div class="glitch-line"></div>
+        <div class="glitch-line"></div>
+        <div class="glitch-line"></div>
+      </div>
+
+      <div class="hero-inner">
+
+        <!-- Left: Identity Column -->
+        <div class="hero-left">
+
+          <!-- System boot terminal (mini) -->
+          <div class="hero-terminal" id="heroTerminal" aria-live="polite">
+            <div class="ht-bar">
+              <span class="ht-icon"><i class="fas fa-terminal"></i></span>
+              <span class="ht-title">SYSTEM_LOAD.sh</span>
+              <span class="ht-status">RUNNING</span>
+            </div>
+            <div class="ht-body" id="htBody"></div>
+          </div>
+
+          <!-- Main headline -->
+          <div class="hero-headline-block">
+            <h1 class="hero-headline">
+              <span class="hh-greeting" id="hhGreeting">WELCOME,</span>
+              <span class="hh-name">SAJID<br>MEHMOOD</span>
+              <span class="hh-role">IT SYSTEMS ENGINEER</span>
+            </h1>
+          </div>
+
+          <!-- Brief -->
+          <p class="hero-brief">
+            Enterprise infrastructure specialist with a proven track record across aviation, healthcare, and government sectors in Qatar &amp; UAE. CCNA-certified. Deployments at Hamad International Airport, Military Medical City &amp; more.
+          </p>
+
+          <!-- KPI strip -->
+          <div class="hero-kpi-strip">
+            <div class="hkpi">
+              <span class="hkpi-val" data-target="3">0</span><span class="hkpi-unit">+</span>
+              <span class="hkpi-lbl">Years Enterprise</span>
+              <span class="dev-meta" aria-hidden="true">KPI_YRS</span>
+            </div>
+            <div class="hkpi-sep" aria-hidden="true"></div>
+            <div class="hkpi">
+              <span class="hkpi-val" data-target="1000">0</span><span class="hkpi-unit">+</span>
+              <span class="hkpi-lbl">Tickets Resolved</span>
+              <span class="dev-meta" aria-hidden="true">KPI_TIX</span>
+            </div>
+            <div class="hkpi-sep" aria-hidden="true"></div>
+            <div class="hkpi">
+              <span class="hkpi-val" data-target="95">0</span><span class="hkpi-unit">%</span>
+              <span class="hkpi-lbl">SLA Compliance</span>
+              <span class="dev-meta" aria-hidden="true">SLA: 95%</span>
+            </div>
+            <div class="hkpi-sep" aria-hidden="true"></div>
+            <div class="hkpi">
+              <span class="hkpi-val" data-target="10">0</span><span class="hkpi-unit">+</span>
+              <span class="hkpi-lbl">Project Sites</span>
+              <span class="dev-meta" aria-hidden="true">SITES: 10+</span>
+            </div>
+          </div>
+
+          <!-- CTA buttons -->
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-ember nav-anchor">
+              <i class="fas fa-layer-group"></i>
+              View Projects
+            </a>
+            <a href="#contact" class="btn btn-glass nav-anchor">
+              <i class="fas fa-bolt"></i>
+              Engage Now
+            </a>
+            <a href="https://drive.google.com/file/d/1e6qP1l1uAWGbfgaWT-PoCHeu5PA3BZeI/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-outline">
+              <i class="fas fa-file-arrow-down"></i>
+              Résumé
+            </a>
+          </div>
+
+          <!-- Credential tags -->
+          <div class="hero-cred-tags">
+            <span class="cred-tag cred-tag-cobalt"><i class="fas fa-network-wired"></i> CCNA 200-301</span>
+            <span class="cred-tag cred-tag-ember"><i class="fas fa-location-dot"></i> Doha, Qatar</span>
+            <span class="cred-tag"><i class="fas fa-circle-check"></i> Open to Opportunities</span>
+          </div>
+
+        </div>
+
+        <!-- Right: Profile visual -->
+        <div class="hero-right">
+          <div class="hero-profile-frame">
+
+            <!-- Rotating ring -->
+            <div class="hpf-ring-outer" aria-hidden="true">
+              <svg viewBox="0 0 300 300" class="hpf-ring-svg">
+                <circle cx="150" cy="150" r="140" class="hpf-ring-track"/>
+                <circle cx="150" cy="150" r="140" class="hpf-ring-fill"/>
+              </svg>
+            </div>
+            <div class="hpf-ring-inner" aria-hidden="true"></div>
+
+            <!-- Profile image -->
+            <div class="hpf-img-wrap">
+              <img src="photo.jpg" alt="Sajid Mehmood" class="hpf-photo">
+              <div class="hpf-photo-overlay" aria-hidden="true"></div>
+            </div>
+
+            <!-- Floating nodes around profile -->
+            <div class="hpf-node hpf-node-1 hnode" aria-hidden="true">
+              <i class="fas fa-network-wired"></i>
+              <span>CCNA</span>
+            </div>
+            <div class="hpf-node hpf-node-2 hnode" aria-hidden="true">
+              <i class="fas fa-server"></i>
+              <span>L2 Support</span>
+            </div>
+            <div class="hpf-node hpf-node-3 hnode" aria-hidden="true">
+              <i class="fas fa-shield-halved"></i>
+              <span>Security</span>
+            </div>
+            <div class="hpf-node hpf-node-4 hnode" aria-hidden="true">
+              <i class="fab fa-microsoft"></i>
+              <span>M365</span>
+            </div>
+
+            <!-- Status badge -->
+            <div class="hpf-status-badge" aria-live="polite">
+              <span class="hpf-status-pulse"></span>
+              <span class="hpf-status-label">AVAILABLE</span>
+            </div>
+
+            <!-- Dev overlay on profile -->
+            <div class="dev-meta dev-profile-meta" aria-hidden="true">
+              UPTIME: 99.9% | SLA: 95% | STATUS: AVAILABLE
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="hero-scroll-cue" aria-hidden="true">
+        <span class="hsc-text">SCROLL_DOWN</span>
+        <div class="hsc-line">
+          <div class="hsc-line-fill"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 02 — ABOUT / PROFILE
+    ══════════════════════════════════════════════════ -->
+    <section id="about" class="section about-section">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="sec-tag">[ 02 ]</span>
+          <h2 class="sec-title">Profile<span class="sec-title-accent">.sys</span></h2>
+          <div class="sec-rule"></div>
+          <!-- Dev mode metadata -->
+          <span class="dev-meta" aria-hidden="true">MODULE: PROFILE_KERNEL v2.1 | RENDER: GLASS</span>
+        </div>
+
+        <div class="about-layout">
+
+          <!-- Left: Bio -->
+          <div class="about-bio">
+            <p class="bio-lead">
+              A results-driven IT Systems Engineer with <strong>3+ years of enterprise field experience</strong> across Qatar and the UAE. Specializing in infrastructure deployment, EMR systems, and network configuration across high-stakes environments.
+            </p>
+            <p class="bio-body">
+              From deploying life-critical EMR systems at Military Medical City Hospital to leading multi-phase IT operations at Hamad International Airport, I operate where precision is non-negotiable. Every ticket resolved, every network configured, every system deployed — executed with zero-downtime discipline.
+            </p>
+            <p class="bio-body">
+              Currently based in Doha, Qatar. CCNA 200-301 certified. Holding a BSc in Information Technology. Actively seeking enterprise roles in critical infrastructure, network engineering, or senior IT operations.
+            </p>
+
+            <!-- Achievement items -->
+            <div class="about-achievements">
+              <div class="ach-item">
+                <div class="ach-icon"><i class="fas fa-trophy"></i></div>
+                <div class="ach-text">
+                  <strong>Safety Award — HIA Expansion</strong>
+                  <span>Recognized for exemplary safety practices during airport IT deployment</span>
+                </div>
+              </div>
+              <div class="ach-item">
+                <div class="ach-icon"><i class="fas fa-certificate"></i></div>
+                <div class="ach-text">
+                  <strong>CCNA 200-301 Certified</strong>
+                  <span>Cisco Certified Network Associate · Simplilearn · Jan 2026</span>
+                </div>
+              </div>
+              <div class="ach-item">
+                <div class="ach-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="ach-text">
+                  <strong>BSc Information Technology</strong>
+                  <span>Middlesex University Dubai · 79% Distinction</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right: Stats panel -->
+          <div class="about-panel">
+
+            <!-- SLA Ring -->
+            <div class="about-sla-ring">
+              <div class="ring-wrap">
+                <svg viewBox="0 0 200 200" class="ring-svg" role="img" aria-label="95% SLA Compliance">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#FF5722"/>
+                      <stop offset="100%" stop-color="#2962FF"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="100" cy="100" r="85" class="ring-track"/>
+                  <circle cx="100" cy="100" r="85" class="ring-progress" id="slaRing"
+                    stroke-dasharray="534" stroke-dashoffset="534"/>
+                </svg>
+                <div class="ring-center">
+                  <span class="ring-val" id="ringVal">0</span>
+                  <span class="ring-unit">%</span>
+                  <span class="ring-lbl">SLA</span>
+                </div>
+              </div>
+              <span class="dev-meta" aria-hidden="true">SLA_COMPLIANCE: 95% | MEASURED: 2023</span>
+            </div>
+
+            <!-- Stat grid -->
+            <div class="about-stats-grid">
+              <div class="astat glass-card">
+                <span class="astat-val" data-target="1000">0</span><span class="astat-unit">+</span>
+                <span class="astat-lbl">Tickets Resolved</span>
+                <span class="dev-meta" aria-hidden="true">METRIC_ID: TICK_001</span>
+              </div>
+              <div class="astat glass-card">
+                <span class="astat-val" data-target="300">0</span><span class="astat-unit">+</span>
+                <span class="astat-lbl">Staff Supported</span>
+                <span class="dev-meta" aria-hidden="true">METRIC_ID: STAFF_003</span>
+              </div>
+              <div class="astat glass-card">
+                <span class="astat-val" data-target="10">0</span><span class="astat-unit">+</span>
+                <span class="astat-lbl">Project Sites</span>
+                <span class="dev-meta" aria-hidden="true">METRIC_ID: SITE_010</span>
+              </div>
+              <div class="astat glass-card">
+                <span class="astat-val" data-target="3">0</span><span class="astat-unit">+</span>
+                <span class="astat-lbl">Sectors Served</span>
+                <span class="dev-meta" aria-hidden="true">METRIC_ID: SECT_003</span>
+              </div>
+            </div>
+
+            <!-- Skill chips -->
+            <div class="about-skill-chips">
+              <span class="skill-chip"><i class="fas fa-network-wired"></i> CCNA</span>
+              <span class="skill-chip"><i class="fas fa-desktop"></i> L2 Support</span>
+              <span class="skill-chip"><i class="fab fa-microsoft"></i> Azure AZ-900</span>
+              <span class="skill-chip"><i class="fas fa-server"></i> Active Directory</span>
+              <span class="skill-chip"><i class="fas fa-shield-halved"></i> Security</span>
+              <span class="skill-chip"><i class="fas fa-cloud"></i> M365</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 03 — EXPERIENCE
+    ══════════════════════════════════════════════════ -->
+    <section id="experience" class="section exp-section">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="sec-tag">[ 03 ]</span>
+          <h2 class="sec-title">Experience<span class="sec-title-accent">.log</span></h2>
+          <div class="sec-rule"></div>
+          <span class="dev-meta" aria-hidden="true">ENTRIES: 4 | SORT: DESC_CHRONOLOGICAL | VERIFIED: TRUE</span>
+        </div>
+
+        <div class="exp-timeline" id="expTimeline">
+          <!-- Rendered by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 04 — PROJECTS (BENTO GRID)
+    ══════════════════════════════════════════════════ -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="sec-tag">[ 04 ]</span>
+          <h2 class="sec-title">Project<span class="sec-title-accent">_Stack</span></h2>
+          <div class="sec-rule"></div>
+          <span class="dev-meta" aria-hidden="true">RENDER_MODE: BENTO_3D | TILT: ACTIVE | GYRO: ENABLED</span>
+        </div>
+
+        <p class="section-intro">
+          High-stakes deployments across enterprise sectors. Each project executed under real operational constraints — no sandboxes, no second chances.
+        </p>
+
+        <!-- EXTREME BENTO GRID — 3D interaction -->
+        <div class="bento-grid" id="bentoGrid">
+          <!-- Rendered by JS with 3D tilt -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 05 — ARSENAL / SKILLS
+    ══════════════════════════════════════════════════ -->
+    <section id="arsenal" class="section arsenal-section">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="sec-tag">[ 05 ]</span>
+          <h2 class="sec-title">Tech<span class="sec-title-accent">.Arsenal</span></h2>
+          <div class="sec-rule"></div>
+          <span class="dev-meta" aria-hidden="true">INVENTORY: 30+ TOOLS | STATUS: COMBAT_READY | PROFICIENCY: HIGH</span>
+        </div>
+
+        <div class="arsenal-bento" id="arsenalBento">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Languages -->
+        <div class="lang-block">
+          <h3 class="lang-heading"><span class="sec-tag-sm">LANG</span> Languages</h3>
+          <div class="lang-grid" id="langGrid">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 06 — EDUCATION
+    ══════════════════════════════════════════════════ -->
+    <section id="education" class="section edu-section">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="sec-tag">[ 06 ]</span>
+          <h2 class="sec-title">Education<span class="sec-title-accent">.db</span></h2>
+          <div class="sec-rule"></div>
+          <span class="dev-meta" aria-hidden="true">RECORDS: 3 | LATEST: 2024 | STATUS: VERIFIED</span>
+        </div>
+
+        <div class="edu-tabs-wrap">
+          <!-- Tab buttons -->
+          <div class="edu-tabs" role="tablist">
+            <button class="edu-tab active" role="tab" aria-selected="true"  aria-controls="ep0" data-tab="0">
+              <span class="etab-icon"><i class="fas fa-university"></i></span>
+              <span class="etab-label">BSc IT</span>
+            </button>
+            <button class="edu-tab" role="tab" aria-selected="false" aria-controls="ep1" data-tab="1">
+              <span class="etab-icon"><i class="fas fa-laptop-code"></i></span>
+              <span class="etab-label">Diploma</span>
+            </button>
+            <button class="edu-tab" role="tab" aria-selected="false" aria-controls="ep2" data-tab="2">
+              <span class="etab-icon"><i class="fas fa-school"></i></span>
+              <span class="etab-label">IGCSE</span>
+            </button>
+          </div>
+
+          <!-- Tab panes -->
+          <div class="edu-pane-wrap">
+
+            <div class="edu-pane active" id="ep0" role="tabpanel">
+              <div class="ep-icon"><i class="fas fa-university"></i></div>
+              <div class="ep-body">
+                <span class="ep-date">Sep 2020 – May 2024</span>
+                <h3 class="ep-degree">BSc (Hons) Information Technology</h3>
+                <p class="ep-inst">Middlesex University Dubai</p>
+                <p class="ep-note">Award: Second Class Upper Honour · Specialization: Networking</p>
+                <div class="ep-grade-badge">Overall: 70% — Second Upper Honours</div>
+                <div class="ep-years">
+                  <div class="ep-year-row">
+                    <span class="ep-year-lbl">Year 1</span>
+                    <span class="ep-year-score">78%</span>
+                  </div>
+                  <div class="ep-year-row">
+                    <span class="ep-year-lbl">Year 2</span>
+                    <span class="ep-year-score">65%</span>
+                  </div>
+                  <div class="ep-year-row">
+                    <span class="ep-year-lbl">Year 3</span>
+                    <span class="ep-year-score ep-distinction">79% — Distinction</span>
+                  </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1mIVGxEFn_1i8pBTY2bQxL1Vb3_o7oMRe/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-sm btn-glass">
+                  <i class="fas fa-certificate"></i> View Transcript
+                </a>
+              </div>
+            </div>
+
+            <div class="edu-pane" id="ep1" role="tabpanel" hidden>
+              <div class="ep-icon"><i class="fas fa-laptop-code"></i></div>
+              <div class="ep-body">
+                <span class="ep-date">Feb 2018 – Dec 2020</span>
+                <h3 class="ep-degree">Advanced Diploma in Software Engineering</h3>
+                <p class="ep-inst">Aptech Computer Education (ACCP)</p>
+                <p class="ep-note">Comprehensive applied computing programme</p>
+                <div class="ep-grade-badge">Overall: 82% — Distinction</div>
+                <div class="ep-years">
+                  <div class="ep-year-row">
+                    <span class="ep-year-lbl">Year 1 · ACSE</span>
+                    <span class="ep-year-score ep-distinction">81% — Distinction</span>
+                  </div>
+                  <div class="ep-year-row">
+                    <span class="ep-year-lbl">Year 2 · ACSE</span>
+                    <span class="ep-year-score ep-distinction">80% — Distinction</span>
+                  </div>
+                  <div class="ep-year-row">
+                    <span class="ep-year-lbl">Year 3 · ACSE-ACCP</span>
+                    <span class="ep-year-score ep-distinction">86% — Distinction</span>
+                  </div>
+                </div>
+                <a href="https://drive.google.com/file/d/1J_d7bN2xAYlI33Uzp5YQPZ3kt8fFHamy/view?usp=sharing" target="_blank" rel="noopener" class="btn btn-sm btn-glass">
+                  <i class="fas fa-certificate"></i> View Certificate
+                </a>
+              </div>
+            </div>
+
+            <div class="edu-pane" id="ep2" role="tabpanel" hidden>
+              <div class="ep-icon"><i class="fas fa-school"></i></div>
+              <div class="ep-body">
+                <span class="ep-date">Sep 2017 – Jul 2018</span>
+                <h3 class="ep-degree">IGCSE</h3>
+                <p class="ep-inst">Bright Future International School</p>
+                <p class="ep-note">Cambridge International Examination</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 07 — CERTIFICATIONS
+    ══════════════════════════════════════════════════ -->
+    <section id="certifications" class="section certs-section">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="sec-tag">[ 07 ]</span>
+          <h2 class="sec-title">Certifications<span class="sec-title-accent">.crt</span></h2>
+          <div class="sec-rule"></div>
+        </div>
+
+        <!-- Featured CCNA cert -->
+        <div class="ccna-hero-card reveal-up">
+          <div class="ccna-badge">
+            <i class="fas fa-network-wired"></i>
+          </div>
+          <div class="ccna-info">
+            <p class="ccna-pre">[ FEATURED · PRIMARY CERTIFICATION ]</p>
+            <h3 class="ccna-title">CCNA 200-301</h3>
+            <p style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-secondary);margin-bottom:10px;">Cisco Certified Network Associate</p>
+            <div class="ccna-meta">
+              <span><i class="fas fa-building"></i> Simplilearn SkillUp</span>
+              <span><i class="fas fa-calendar-check"></i> January 17, 2026</span>
+              <span><i class="fas fa-fingerprint"></i> Credential ID: 9726449</span>
+            </div>
+            <a href="https://drive.google.com/file/d/18ZVcmGVI9DFaDImxK2py2AezvOP03YG8/view?usp=sharing"
+               target="_blank" rel="noopener" class="cert-view-btn">
+              <i class="fas fa-external-link-alt"></i> Verify Certificate
+            </a>
+          </div>
+        </div>
+
+        <!-- Other certs grid -->
+        <div class="certs-grid" id="certsGrid">
+          <!-- Rendered by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════
+         SECTION 08 — CONTACT
+    ══════════════════════════════════════════════════ -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="sec-tag">[ 08 ]</span>
+          <h2 class="sec-title">Engage<span class="sec-title-accent">.connect()</span></h2>
+          <div class="sec-rule"></div>
+          <span class="dev-meta" aria-hidden="true">ENDPOINT: OPEN | LATENCY: &lt;24h | ENCRYPTION: SSL</span>
+        </div>
+
+        <div class="contact-layout">
+
+          <!-- Left: contact items -->
+          <div class="contact-left">
+            <p class="contact-intro">Ready to discuss an enterprise challenge, a critical infrastructure project, or a new opportunity? I operate with the same precision here as I do onsite.</p>
+
+            <div class="contact-items">
+
+              <a href="mailto:SAJID.TEECH@GMAIL.COM" class="contact-item glass-card">
+                <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Primary Email</span>
+                  <span class="ci-val">SAJID.TEECH@GMAIL.COM</span>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square ci-ext"></i>
+              </a>
+
+              <a href="mailto:INFO@SAJIDMK.COM" class="contact-item glass-card">
+                <div class="ci-icon"><i class="fas fa-envelope-open"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Domain Email</span>
+                  <span class="ci-val">INFO@SAJIDMK.COM</span>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square ci-ext"></i>
+              </a>
+
+              <a href="tel:+97466969598" class="contact-item glass-card">
+                <div class="ci-icon"><i class="fas fa-phone"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Direct Line</span>
+                  <span class="ci-val">+974 6696 9598</span>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square ci-ext"></i>
+              </a>
+
+              <a href="https://wa.me/97466969598" target="_blank" rel="noopener" class="contact-item contact-item-wa glass-card">
+                <div class="ci-icon ci-icon-wa"><i class="fab fa-whatsapp"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">WhatsApp</span>
+                  <span class="ci-val">Message me directly</span>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square ci-ext"></i>
+              </a>
+
+              <div class="contact-item contact-item-static glass-card">
+                <div class="ci-icon"><i class="fas fa-location-dot"></i></div>
+                <div class="ci-body">
+                  <span class="ci-label">Location</span>
+                  <span class="ci-val">Doha, Qatar · Open to Relocation</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right: social panel -->
+          <div class="contact-right">
+            <div class="social-panel glass-card">
+              <p class="sp-heading">
+                <span class="sp-prompt">&gt;_</span> PROFESSIONAL NETWORKS
+              </p>
+
+              <a href="https://www.linkedin.com/in/sajid-mk-1b3954333" target="_blank" rel="noopener" class="social-btn">
+                <span class="sb-icon sb-icon-linkedin"><i class="fab fa-linkedin-in"></i></span>
+                <div class="sb-text">
+                  <span class="sb-title">LinkedIn</span>
+                  <span class="sb-sub">Connect professionally</span>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square sb-ext"></i>
+              </a>
+
+              <a href="https://wa.me/97466969598" target="_blank" rel="noopener" class="social-btn social-btn-wa">
+                <span class="sb-icon sb-icon-wa"><i class="fab fa-whatsapp"></i></span>
+                <div class="sb-text">
+                  <span class="sb-title">WhatsApp</span>
+                  <span class="sb-sub">Chat instantly</span>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square sb-ext"></i>
+              </a>
+
+              <a href="https://www.instagram.com/5aj1d._" target="_blank" rel="noopener" class="social-btn">
+                <span class="sb-icon sb-icon-insta"><i class="fab fa-instagram"></i></span>
+                <div class="sb-text">
+                  <span class="sb-title">Instagram</span>
+                  <span class="sb-sub">@5aj1d._</span>
+                </div>
+                <i class="fas fa-arrow-up-right-from-square sb-ext"></i>
+              </a>
+
+              <div class="availability-block">
+                <span class="avail-pulse"></span>
+                <div class="avail-text">
+                  <strong>Currently available</strong>
+                  <span>Open to enterprise opportunities in Qatar</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <img src="logo.png" alt="SM" class="footer-logo">
+        <div>
+          <span class="footer-name">Sajid Mehmood</span>
+          <span class="footer-role">IT Systems Engineer · CCNA</span>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#about"      class="footer-link nav-anchor">Profile</a>
+        <a href="#projects"   class="footer-link nav-anchor">Projects</a>
+        <a href="#arsenal"    class="footer-link nav-anchor">Arsenal</a>
+        <a href="#contact"    class="footer-link nav-anchor">Contact</a>
+      </nav>
+
+      <div class="footer-copy">
+        <span class="footer-copy-mono">&copy; 2025 Sajid Mehmood</span>
+        <span class="footer-copy-sep">·</span>
+        <span class="footer-copy-mono">ALL_RIGHTS_RESERVED</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- FAB -->
+  <div class="fab-container" id="fabContainer">
+    <button class="fab-main" id="fabMain" aria-label="Quick actions" aria-expanded="false">
+      <i class="fas fa-bolt fab-icon-main"></i>
+      <i class="fas fa-xmark fab-icon-close" style="display:none;"></i>
+    </button>
+    <div class="fab-options" id="fabOptions">
+      <a href="https://wa.me/97466969598" target="_blank" rel="noopener" class="fab-option fab-option-wa" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      <a href="mailto:SAJID.TEECH@GMAIL.COM" class="fab-option" title="Email">
+        <i class="fas fa-envelope"></i>
+      </a>
+      <a href="https://drive.google.com/file/d/1e6qP1l1uAWGbfgaWT-PoCHeu5PA3BZeI/view?usp=sharing" target="_blank" rel="noopener" class="fab-option" title="Résumé">
+        <i class="fas fa-file"></i>
+      </a>
+      <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="fab-option" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+      </button>
+    </div>
+  </div>
+
+</div><!-- /mainSite -->
+
+<script src="script.js"></script>
+</body>
+</html>
